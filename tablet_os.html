@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#111426">
+  <title>Galaxy Tab A8 · One UI</title>
+  <style>
+    :root { color-scheme: dark; --ink:#fff; --muted:rgba(255,255,255,.76); --glass:rgba(22,25,46,.60); --line:rgba(255,255,255,.22); --accent:#d7d1ff; --home:#101321; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body { width:100%;height:100%;margin:0;overflow:hidden;background:#090b13;color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif; }
+    button,input { font:inherit; }
+    button { color:inherit; }
+    .wallpaper { background:
+      radial-gradient(ellipse 38% 55% at 73% 26%, rgba(255,130,183,.96), transparent 70%),
+      radial-gradient(ellipse 46% 54% at 65% 57%, rgba(141,103,227,.98), transparent 72%),
+      radial-gradient(ellipse 43% 58% at 28% 81%, rgba(58,112,205,.96), transparent 73%),
+      radial-gradient(ellipse 32% 50% at 8% 16%, #263f88, transparent 78%),
+      linear-gradient(145deg,#17275b 0%,#27245b 53%,#4c245e 100%); }
+    .wallpaper:before { content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 33%,rgba(255,255,255,.11) 33.2%,transparent 51%),linear-gradient(150deg,transparent 56%,rgba(12,19,51,.2) 56.2%,transparent 77%); }
+    .screen { position:absolute;inset:0;overflow:hidden; }
+    #boot { z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;transition:opacity .55s; }
+    .boot-logo { font-size:clamp(30px,4vw,48px);font-weight:700;letter-spacing:4px; }
+    .boot-model { margin-top:8px;font-size:15px;letter-spacing:.4px; }
+    .boot-knox { position:absolute;bottom:17%;font-size:13px;color:#b4b4ba; }
+    .boot-android { position:absolute;bottom:7%;font-size:13px;color:#ddd;letter-spacing:1px; }
+    #lock { display:none;z-index:50;align-items:center;justify-content:center;text-align:center;cursor:pointer; }
+    .lock-clock { font-size:clamp(72px,13vw,144px);font-weight:300;letter-spacing:-7px;line-height:1; }
+    .lock-date { margin-top:13px;font-size:clamp(17px,2vw,23px);font-weight:400; }
+    .lock-hint { position:absolute;bottom:9%;left:0;right:0;color:rgba(255,255,255,.88);font-size:14px;animation:bob 1.8s infinite; }
+    .lock-camera,.lock-phone { position:absolute;bottom:4%;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.27);font-size:20px; }
+    .lock-camera { right:7%; }.lock-phone { left:7%; }
+    @keyframes bob { 50%{transform:translateY(-5px);opacity:.72} }
+    #home { display:none;flex-direction:column; }
+    .status { position:relative;z-index:3;height:31px;padding:5px 22px 3px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;text-shadow:0 1px 3px #222;cursor:pointer; }
+    .status-left,.status-right { display:flex;gap:8px;align-items:center; }
+    .status-right { font-size:11px; }
+    .status-right svg { width:15px;height:15px;fill:currentColor; }
+    .home-area { position:relative;z-index:1;flex:1;display:flex;flex-direction:column;min-height:0;padding:clamp(10px,2.5vh,28px) clamp(24px,6vw,88px) 0; }
+    .home-top { display:flex;justify-content:space-between;align-items:flex-start;min-height:clamp(120px,27vh,240px); }
+    .clock-widget { text-shadow:0 2px 12px rgba(0,0,0,.25); }
+    .clock-time {font-size:clamp(52px,7.2vw,88px);line-height:.98;font-weight:300;letter-spacing:-4px;}
+    .clock-date {font-size:clamp(14px,1.4vw,18px);margin:8px 0 0 4px;color:rgba(255,255,255,.93);}
+    .weather-widget { min-width:156px;padding:13px 16px;margin-top:12px;border-radius:20px;background:rgba(28,35,70,.18);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);text-shadow:0 1px 3px #313051; }
+    .weather-main {display:flex;align-items:center;gap:10px;font-size:28px;font-weight:300;}.weather-main span:first-child{font-size:28px}.weather-city{font-size:12px;color:rgba(255,255,255,.82);margin-top:5px}
+    .home-grid { flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(64px,1fr));grid-auto-rows:minmax(76px,1fr);align-content:center;justify-items:center;gap:clamp(8px,2.1vh,23px) 12px;padding:0 0 10px; }
+    .app-icon { width:88px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;transition:transform .13s; }
+    .app-icon:active {transform:scale(.91)}
+    .icon-art { width:60px;height:60px;border-radius:18px;display:grid;place-items:center;box-shadow:0 5px 15px rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18);font-size:29px;font-weight:500;overflow:hidden; }
+    .app-label {max-width:100%;font-size:12px;line-height:1.1;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .icon-internet{background:linear-gradient(145deg,#4db4eb,#2877d2)}.icon-gallery{background:linear-gradient(145deg,#ff8eaa,#e34875)}.icon-camera{background:linear-gradient(145deg,#bfc8d7,#737e94)}.icon-settings{background:linear-gradient(145deg,#aeb9c8,#687486)}.icon-files{background:linear-gradient(145deg,#ffd36c,#eda52f)}.icon-calendar{background:linear-gradient(145deg,#fff,#e9edf5);color:#d94e58}.icon-notes{background:linear-gradient(145deg,#ffdb6e,#e99d30);color:#fff}.icon-store{background:linear-gradient(145deg,#72d3a6,#24a878)}.icon-youtube{background:linear-gradient(145deg,#ff6767,#e52d36)}.icon-genshin{background:linear-gradient(145deg,#69a7e6,#4c67cb)}.icon-hoyo{background:linear-gradient(145deg,#3e517b,#171e34)}.icon-rail{background:linear-gradient(145deg,#4d8797,#202b48)}
+    .calendar-icon {width:42px;height:46px;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 5px #e94c58;color:#444;font-weight:700;font-size:20px;padding-top:5px}.calendar-icon small{font-size:8px;color:#e94c58;line-height:1}
+    .dock-wrap { z-index:3;display:flex;justify-content:center;padding:0 10px 8px; }
+    .dock { display:flex;align-items:center;gap:15px;padding:8px 16px;border:1px solid rgba(255,255,255,.26);border-radius:23px;background:rgba(235,239,255,.22);backdrop-filter:blur(30px);box-shadow:0 8px 28px rgba(0,0,0,.2); }
+    .dock .icon-art {width:48px;height:48px;border-radius:15px;font-size:24px;}
+    .dock-divider {height:31px;width:1px;background:rgba(255,255,255,.34);margin:0 3px;}
+    .drawer-launch { width:36px;height:40px;display:grid;place-items:center;cursor:pointer;opacity:.9;font-size:19px; }
+    .nav-bar { height:32px;z-index:4;display:flex;justify-content:center;align-items:center;gap:72px;background:rgba(12,13,22,.13); }
+    .nav-key { width:35px;height:28px;display:grid;place-items:center;cursor:pointer;color:rgba(255,255,255,.88);font-size:17px; }
+    #drawer { display:none;z-index:20;flex-direction:column;padding:34px clamp(28px,7vw,100px) 34px;background:linear-gradient(180deg,rgba(19,22,43,.96),rgba(17,20,38,.99));backdrop-filter:blur(24px); }
+    .drawer-heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;font-size:22px;font-weight:500;}
+    .search-box {height:44px;display:flex;align-items:center;gap:11px;padding:0 16px;border-radius:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.08);margin-bottom:25px;}
+    .search-box input {width:100%;background:transparent;border:0;outline:0;color:white;font-size:15px;user-select:text;}.search-box input::placeholder{color:rgba(255,255,255,.66)}
+    .drawer-grid {flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(6,minmax(70px,1fr));align-content:start;justify-items:center;gap:25px 12px;padding:4px 0 14px;}
+    #shade {display:none;z-index:35;background:rgba(12,15,29,.94);backdrop-filter:blur(30px);padding:24px clamp(26px,7vw,100px);}
+    .shade-heading {display:flex;align-items:center;justify-content:space-between;font-size:21px;margin-bottom:22px;}
+    .shade-date {font-size:14px;color:rgba(255,255,255,.72);}
+    .tiles {display:grid;grid-template-columns:repeat(4,minmax(70px,1fr));gap:11px;}
+    .tile {min-height:74px;border-radius:22px;padding:13px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:background .15s;}
+    .tile.on {background:#d6d1ff;color:#272541;}.tile-icon{font-size:19px}.tile-label{font-size:12px;font-weight:600;}
+    .brightness {margin:23px 0 19px;padding:0 6px;}.brightness input{width:100%;accent-color:#d7d1ff;}
+    .shade-actions {display:flex;gap:10px;}.shade-action{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.10);border-radius:20px;padding:10px 16px;cursor:pointer;font-size:13px;}
+    .notification {margin-top:22px;padding:16px;border-radius:22px;background:rgba(255,255,255,.12);}.notification strong{font-size:14px}.notification p{margin:5px 0 0;color:rgba(255,255,255,.74);font-size:12px;}
+    #app-screen {display:none;z-index:25;flex-direction:column;background:#f3f3f8;color:#20212a;}
+    .app-status {height:30px;padding:6px 19px;display:flex;justify-content:space-between;align-items:center;background:#f3f3f8;color:#41434d;font-size:11px;font-weight:600;}
+    .app-top {height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#f3f3f8;}
+    .app-back {border:0;background:transparent;color:#363744;font-size:24px;width:32px;height:40px;cursor:pointer;}
+    .app-title {font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .app-body {position:relative;flex:1;min-height:0;background:#fff;overflow:auto;color:#24252d;}
+    #native-content {min-height:100%;padding:22px;}
+    .native-heading {font-size:27px;font-weight:600;margin:0 0 20px;letter-spacing:-.6px;}
+    .settings-search {height:43px;border-radius:14px;background:#f0f0f5;padding:12px 15px;margin-bottom:17px;color:#666;font-size:14px;}
+    .setting-row {min-height:63px;display:flex;align-items:center;gap:15px;border-bottom:1px solid #eeeef3;padding:8px 3px;}
+    .setting-symbol {width:37px;height:37px;display:grid;place-items:center;border-radius:13px;color:white;font-size:18px;flex:none;}.setting-copy{flex:1}.setting-copy strong{display:block;font-size:14px;font-weight:600}.setting-copy small{display:block;color:#7b7d87;font-size:12px;margin-top:3px}
+    .switch {width:43px;height:25px;border-radius:15px;background:#d9dbe3;padding:3px;cursor:pointer;flex:none}.switch:after{content:"";display:block;width:19px;height:19px;border-radius:50%;background:white;box-shadow:0 1px 3px #aaa;transition:transform .15s}.switch.on{background:#6256bb}.switch.on:after{transform:translateX(18px)}
+    .gallery-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}.gallery-shot{aspect-ratio:1;background:linear-gradient(145deg,#5d6cc0,#ef9aaf);border-radius:10px}.gallery-shot:nth-child(2){background:linear-gradient(145deg,#f6d27b,#dd697d)}.gallery-shot:nth-child(3){background:linear-gradient(145deg,#68b6b1,#5555a8)}.gallery-shot:nth-child(4){background:linear-gradient(145deg,#c49ad7,#53598d)}.gallery-shot:nth-child(5){background:linear-gradient(145deg,#e9a278,#873b63)}.gallery-shot:nth-child(6){background:linear-gradient(145deg,#96b7e7,#4b76a4)}
+    .camera-demo {height:100%;min-height:330px;position:relative;background:radial-gradient(ellipse at 55% 42%,#737b8a,#263044 65%,#111821);display:flex;align-items:flex-end;justify-content:center;padding:25px}.camera-tools{position:absolute;top:18px;left:0;right:0;text-align:center;color:white}.shutter{width:64px;height:64px;border-radius:50%;border:5px solid white;background:#eee;cursor:pointer;box-shadow:0 0 0 4px rgba(0,0,0,.2)}
+    .note-paper {min-height:260px;width:100%;resize:vertical;border:0;outline:0;background:#fffdf5;padding:17px;border-radius:12px;color:#333;font-size:16px;line-height:1.5;user-select:text;}
+    .calendar-card {padding:18px;border-radius:18px;background:#f4f0ff;margin:10px 0;color:#373445}.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:5px;margin-top:17px}.week span{padding:9px 0;border-radius:10px;font-size:13px}.week .today{background:#6658c7;color:white}
+    .file-card {display:flex;align-items:center;gap:15px;padding:15px 4px;border-bottom:1px solid #eee}.file-folder{width:42px;height:36px;border-radius:9px;background:#ffcc63;color:#b47a19;display:grid;place-items:center;font-size:21px}
+    .external-card {padding:24px;min-height:100%;background:#f7f7fa}.external-card h2{font-size:25px}.external-card p{font-size:14px;line-height:1.5;color:#666}.external-open{display:inline-block;border:0;border-radius:22px;padding:12px 18px;background:#5b50b5;color:white;text-decoration:none;cursor:pointer;font-size:14px}
+    .gesture-bar {height:32px;display:flex;align-items:center;justify-content:center;background:#f3f3f8;cursor:pointer;}.gesture-bar:after{content:"";width:108px;height:4px;border-radius:4px;background:#6d6e78;}
+    #recents {display:none;z-index:30;align-items:center;justify-content:center;background:rgba(16,19,36,.92);backdrop-filter:blur(20px);}
+    .recent-card {width:min(340px,70vw);height:min(430px,68vh);border-radius:24px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(155deg,#fff,#deddf5);color:#333;padding:22px;cursor:pointer;box-shadow:0 15px 55px rgba(0,0,0,.3);}.recent-card h3{margin:0 0 12px}.recent-thumb{height:72%;border-radius:16px;background:linear-gradient(145deg,#1d3e8b,#8859c1,#ef83ae)}
+    .toast {position:absolute;z-index:60;bottom:68px;left:50%;transform:translate(-50%,15px);background:rgba(31,32,42,.92);color:white;padding:12px 18px;border-radius:22px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.home-grid,.drawer-grid{grid-template-columns:repeat(5,minmax(58px,1fr));gap:10px 6px}.home-area{padding-inline:22px}.weather-widget{min-width:132px;padding:10px 12px}.icon-art{width:54px;height:54px;border-radius:17px}.app-icon{width:72px}.app-label{font-size:11px}.dock{gap:9px;padding:7px 10px}.dock .icon-art{width:42px;height:42px}.tiles{grid-template-columns:repeat(3,1fr)}}
+    @media(max-height:600px){.home-top{min-height:80px}.weather-widget{display:none}.home-area{padding-top:5px}.home-grid{gap:4px;padding-bottom:4px}.icon-art{width:46px;height:46px}.app-icon{gap:4px}.dock-wrap{padding-bottom:3px}.dock .icon-art{width:36px;height:36px}.dock{padding:4px 9px}.nav-bar{height:25px}.shade-heading{margin-bottom:10px}.tile{min-height:57px;padding:8px 10px}.brightness{margin:12px 0}.notification{margin-top:12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <section id="boot" class="screen" aria-label="Màn hình khởi động">
+    <div class="boot-logo">SAMSUNG</div><div class="boot-model">Galaxy Tab A8</div>
+    <div class="boot-knox">◇ &nbsp;Secured by Knox</div><div class="boot-android">POWERED BY android</div>
+  </section>
+
+  <section id="lock" class="screen wallpaper" aria-label="Màn hình khóa">
+    <div><div class="lock-clock" id="lock-time">12:00</div><div class="lock-date" id="lock-date"></div></div>
+    <div class="lock-phone">☎</div><div class="lock-camera">◉</div><div class="lock-hint">Vuốt lên hoặc chạm để mở khóa</div>
+  </section>
+
+  <main id="home" class="screen wallpaper">
+    <div class="status" id="status-trigger" title="Chạm để mở cài đặt nhanh">
+      <div class="status-left"><span id="status-time">12:00</span><span>●</span></div>
+      <div class="status-right"><span>◉</span><span>Wi‑Fi</span><span>▰</span><span id="battery-label">84%</span></div>
+    </div>
+    <div class="home-area">
+      <div class="home-top">
+        <div class="clock-widget"><div class="clock-time" id="home-time">12:00</div><div class="clock-date" id="home-date"></div></div>
+        <div class="weather-widget"><div class="weather-main"><span>☀</span><span>28°</span></div><div class="weather-city">Trời quang · Thành phố Hồ Chí Minh</div></div>
+      </div>
+      <div class="home-grid" id="home-grid"></div>
+    </div>
+    <div class="dock-wrap"><div class="dock" id="dock"></div></div>
+    <div class="nav-bar"><div class="nav-key" data-nav="recent" aria-label="Ứng dụng gần đây">▤</div><div class="nav-key" data-nav="home" aria-label="Màn hình chính">○</div><div class="nav-key" data-nav="back" aria-label="Quay lại">‹</div></div>
+  </main>
+
+  <section id="drawer" class="screen">
+    <div class="drawer-heading"><span>Ứng dụng</span><button class="nav-key" data-close-drawer aria-label="Đóng">×</button></div>
+    <label class="search-box"><span>⌕</span><input id="app-search" type="search" placeholder="Tìm kiếm ứng dụng" autocomplete="off"></label>
+    <div class="drawer-grid" id="drawer-grid"></div>
+  </section>
+
+  <section id="shade" class="screen">
+    <div class="shade-heading"><div><div id="shade-time">12:00</div><div id="shade-date" class="shade-date"></div></div><button class="nav-key" data-close-shade aria-label="Đóng">×</button></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="brightness"><input type="range" min="15" max="100" value="78" aria-label="Độ sáng"></div>
+    <div class="shade-actions"><button class="shade-action" data-open-settings>⚙ &nbsp;Cài đặt</button><button class="shade-action" data-power>⏻ &nbsp;Nguồn</button></div>
+    <div class="notification"><strong>Không có thông báo mới</strong><p>Thông báo của bạn sẽ xuất hiện ở đây.</p></div>
+  </section>
+
+  <section id="app-screen" class="screen">
+    <div class="app-status"><span id="app-clock">12:00</span><span>◉ &nbsp;Wi‑Fi &nbsp; ▰ 84%</span></div>
+    <div class="app-top"><button class="app-back" data-app-back aria-label="Quay lại">‹</button><div class="app-title" id="app-title">Cài đặt</div></div>
+    <div class="app-body"><div id="native-content"></div></div>
+    <div class="gesture-bar" data-nav="home" aria-label="Màn hình chính"></div>
+  </section>
+
+  <section id="recents" class="screen"><div class="recent-card" id="recent-card"><h3>Ứng dụng gần đây</h3><div class="recent-thumb"></div><p id="recent-title">Màn hình chính</p></div></section>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const apps = [
+      {id:'internet',name:'Internet',glyph:'◉',kind:'internet'},
+      {id:'gallery',name:'Bộ sưu tập',glyph:'▧',kind:'gallery'},
+      {id:'camera',name:'Máy ảnh',glyph:'◎',kind:'camera'},
+      {id:'settings',name:'Cài đặt',glyph:'⚙',kind:'settings'},
+      {id:'files',name:'File của bạn',glyph:'▰',kind:'files'},
+      {id:'calendar',name:'Lịch',glyph:'',kind:'calendar'},
+      {id:'notes',name:'Samsung Notes',glyph:'✎',kind:'notes'},
+      {id:'store',name:'CH Play',glyph:'▶',kind:'store'},
+      {id:'youtube',name:'YouTube',glyph:'▶',kind:'youtube',url:'https://m.youtube.com/'},
+      {id:'hoyolab',name:'HoYoLAB',glyph:'◇',kind:'hoyo',url:'https://www.hoyolab.com/'},
+      {id:'genshin',name:'Genshin',glyph:'✦',kind:'genshin',url:'https://genshin.hoyoverse.com/'},
+      {id:'starrail',name:'Star Rail',glyph:'✧',kind:'rail',url:'https://hsr.hoyoverse.com/'},
+    ];
+    const tiles = [
+      {id:'wifi',icon:'◉',label:'Wi‑Fi',on:true},{id:'sound',icon:'♫',label:'Âm thanh',on:true},
+      {id:'bluetooth',icon:'ᛒ',label:'Bluetooth',on:false},{id:'rotate',icon:'▣',label:'Xoay màn hình',on:true},
+      {id:'airplane',icon:'✈',label:'Chế độ Máy bay',on:false},{id:'flash',icon:'ϟ',label:'Đèn pin',on:false},
+      {id:'power',icon:'◐',label:'Tiết kiệm pin',on:false},{id:'dnd',icon:'⊖',label:'Không làm phiền',on:false}
+    ];
+    const layers=['boot','lock','home','drawer','shade','app-screen','recents'];
+    let currentApp=null, currentLayer='boot', toastTimer;
+    const byId=id=>document.getElementById(id);
+    function showLayer(id){layers.forEach(name=>{byId(name).style.display='none'});byId(id).style.display=(id==='home'||id==='drawer'||id==='shade'||id==='app-screen')?'flex':(id==='lock'?'flex':'flex');currentLayer=id;}
+    function iconMarkup(app){return app.kind==='calendar'?'<div class="calendar-icon"><small>THỨ</small>'+new Date().getDate()+'</div>':'<div class="icon-art icon-'+app.kind+'">'+app.glyph+'</div>'}
+    function appMarkup(app){return '<div class="app-icon" data-app="'+app.id+'" role="button" tabindex="0" aria-label="Mở '+app.name+'">'+iconMarkup(app)+'<span class="app-label">'+app.name+'</span></div>'}
+    function renderLaunchers(){
+      byId('home-grid').innerHTML=apps.slice(0,6).map(appMarkup).join('');
+      const dockIds=['internet','gallery','camera','youtube'];
+      byId('dock').innerHTML=apps.filter(a=>dockIds.includes(a.id)).map(a=>'<div class="app-icon" data-app="'+a.id+'" role="button" tabindex="0" aria-label="Mở '+a.name+'">'+iconMarkup(a)+'</div>').join('')+'<div class="dock-divider"></div><div class="drawer-launch" data-open-drawer title="Ứng dụng">⠿</div>';
+      byId('drawer-grid').innerHTML=apps.map(appMarkup).join('');
+    }
+    function renderTiles(){byId('tiles').innerHTML=tiles.map(t=>'<button class="tile '+(t.on?'on':'')+'" data-tile="'+t.id+'"><span class="tile-icon">'+t.icon+'</span><span class="tile-label">'+t.label+'</span></button>').join('')}
+    function updateClock(){
+      const n=new Date(), time=new Intl.DateTimeFormat('vi-VN',{hour:'2-digit',minute:'2-digit',hour12:false}).format(n);
+      const fullDate=new Intl.DateTimeFormat('vi-VN',{weekday:'long',day:'numeric',month:'long'}).format(n);
+      ['status-time','home-time','lock-time','shade-time','app-clock'].forEach(id=>byId(id).textContent=time);
+      ['home-date','lock-date','shade-date'].forEach(id=>byId(id).textContent=fullDate);
+    }
+    function notify(message){const el=byId('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100)}
+    function openApp(id){
+      const app=apps.find(item=>item.id===id);if(!app)return;currentApp=app;
+      if(app.url){
+        if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage('open-url:'+app.url);
+        else window.open(app.url,'_blank');
+        return;
+      }
+      byId('app-title').textContent=app.name;byId('native-content').innerHTML=appContent(app);showLayer('app-screen');
+    }
+    function appContent(app){
+      if(app.id==='settings')return '<h1 class="native-heading">Cài đặt</h1><div class="settings-search">⌕ &nbsp;Tìm kiếm trong Cài đặt</div>'+[
+        ['◉','#4e9bce','Kết nối','Wi‑Fi · Bluetooth · Chế độ Máy bay'],['◐','#7665c6','Âm thanh','Chế độ âm thanh · Âm lượng'],['▣','#4c9e88','Màn hình','Độ sáng · Bảo vệ mắt · Chế độ tối'],['◈','#6080c8','Hình nền','Hình nền · Bảng màu'],['⌑','#dc8a4f','Màn hình khóa','Kiểu đồng hồ · Thông tin liên hệ'],['♙','#56a2a2','Tài khoản và sao lưu','Samsung account · Google'],['⬡','#788091','Thông tin máy tính bảng','Galaxy Tab A8 · SM‑X200']
+      ].map(row=>'<div class="setting-row"><span class="setting-symbol" style="background:'+row[1]+'">'+row[0]+'</span><span class="setting-copy"><strong>'+row[2]+'</strong><small>'+row[3]+'</small></span><span>›</span></div>').join('');
+      if(app.id==='gallery')return '<h1 class="native-heading">Bộ sưu tập</h1><div style="color:#777;margin:-12px 0 18px">Ảnh &nbsp;&nbsp; Album &nbsp;&nbsp; Câu chuyện</div><div class="gallery-grid">'+Array.from({length:9},()=>'<div class="gallery-shot"></div>').join('')+'</div>';
+      if(app.id==='camera')return '<div class="camera-demo"><div class="camera-tools">ẢNH &nbsp;&nbsp;&nbsp; VIDEO &nbsp;&nbsp;&nbsp; CHÂN DUNG</div><button class="shutter" data-camera-shutter aria-label="Chụp ảnh"></button></div>';
+      if(app.id==='notes')return '<h1 class="native-heading">Samsung Notes</h1><textarea class="note-paper" placeholder="Bắt đầu viết ghi chú của bạn…"></textarea><p style="color:#888;font-size:12px">Ghi chú được lưu trong phiên mô phỏng này.</p>';
+      if(app.id==='calendar')return '<h1 class="native-heading">Lịch</h1><div class="calendar-card"><strong>'+new Intl.DateTimeFormat('vi-VN',{month:'long',year:'numeric'}).format(new Date())+'</strong><div class="week">'+['T2','T3','T4','T5','T6','T7','CN'].map(d=>'<span>'+d+'</span>').join('')+Array.from({length:35},(_,i)=>'<span class="'+(i%31+1===new Date().getDate()?'today':'')+'">'+(i%31+1)+'</span>').join('')+'</div></div>';
+      if(app.id==='files')return '<h1 class="native-heading">File của bạn</h1>'+['Bộ nhớ trong','Tải về','Hình ảnh','Video','Tài liệu','Thẻ SD'].map((name,i)=>'<div class="file-card"><div class="file-folder">'+(i===0?'▣':'▰')+'</div><div><strong>'+name+'</strong><div style="color:#888;font-size:12px;margin-top:4px">'+(i===0?'Dung lượng đã dùng · 12,4 GB':'Truy cập tệp và thư mục')+'</div></div><span style="margin-left:auto">›</span></div>').join('');
+      if(app.id==='internet')return '<h1 class="native-heading">Samsung Internet</h1><label class="search-box" style="background:#f0f0f5;color:#444"><span>⌕</span><input id="url-entry" type="url" placeholder="Tìm kiếm hoặc nhập địa chỉ web" style="color:#222"></label><button class="external-open" data-open-url="https://www.google.com/">Đi đến trang web</button><p style="color:#777">Mở trang bằng cửa sổ duyệt web của mô phỏng.</p>';
+      if(app.id==='store')return '<h1 class="native-heading">Google Play</h1><div class="calendar-card"><strong>Khám phá ứng dụng</strong><p style="color:#666">Cửa hàng mẫu của Galaxy Tab A8</p><button class="external-open" data-open-url="https://play.google.com/store">Mở CH Play</button></div>';
+      return '<h1 class="native-heading">'+app.name+'</h1><div class="calendar-card">Ứng dụng mô phỏng trên Galaxy Tab A8</div>';
+    }
+    function openExternal(url){if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage('open-url:'+url);else window.open(url,'_blank')}
+    function unlock(){showLayer('home');}
+    function openDrawer(){byId('app-search').value='';filterApps('');showLayer('drawer');setTimeout(()=>byId('app-search').focus(),100)}
+    function openShade(){updateClock();showLayer('shade')}
+    function openRecents(){byId('recent-title').textContent=currentApp?currentApp.name:'Màn hình chính';showLayer('recents')}
+    function goBack(){if(currentLayer==='app-screen'||currentLayer==='drawer'||currentLayer==='shade'||currentLayer==='recents')showLayer('home');else if(currentLayer==='lock')unlock()}
+    function filterApps(query){const text=query.toLocaleLowerCase('vi');byId('drawer-grid').querySelectorAll('.app-icon').forEach(el=>{el.style.display=el.innerText.toLocaleLowerCase('vi').includes(text)?'':'none'})}
+    renderLaunchers();renderTiles();updateClock();setInterval(updateClock,1000);
+    setTimeout(()=>{byId('boot').style.opacity='0';setTimeout(()=>{byId('boot').style.display='none';showLayer('lock')},570)},1250);
+    document.addEventListener('click',event=>{
+      const app=event.target.closest('[data-app]');if(app){openApp(app.dataset.app);return}
+      if(event.target.closest('[data-open-drawer]')){openDrawer();return}
+      if(event.target.closest('[data-close-drawer]')){showLayer('home');return}
+      if(event.target.closest('[data-close-shade]')){showLayer('home');return}
+      if(event.target.closest('#status-trigger')){openShade();return}
+      if(event.target.closest('[data-open-settings]')){openApp('settings');return}
+      if(event.target.closest('[data-power]')){notify('Đây là bản mô phỏng giao diện trên Windows');return}
+      const tile=event.target.closest('[data-tile]');if(tile){const item=tiles.find(t=>t.id===tile.dataset.tile);item.on=!item.on;renderTiles();notify(item.label+(item.on?' đã bật':' đã tắt'));return}
+      if(event.target.closest('[data-app-back]')){goBack();return}
+      const nav=event.target.closest('[data-nav]');if(nav){if(nav.dataset.nav==='recent')openRecents();else if(nav.dataset.nav==='home')showLayer('home');else goBack();return}
+      if(event.target.closest('#recent-card')){showLayer('home');return}
+      if(event.target.closest('[data-camera-shutter]')){notify('Đã chụp ảnh · Camera mô phỏng');return}
+      const open=event.target.closest('[data-open-url]');if(open){openExternal(open.dataset.openUrl);return}
+      if(event.target.closest('#lock'))unlock();
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){goBack();}
+      if(event.key==='ArrowUp'&&currentLayer==='lock')unlock();
+      if(event.key==='Enter'&&event.target.matches('.app-icon'))openApp(event.target.dataset.app);
+    });
+    byId('app-search').addEventListener('input',event=>filterApps(event.target.value));
+    let touchStart=null;
+    document.addEventListener('touchstart',event=>{touchStart={x:event.touches[0].clientX,y:event.touches[0].clientY}}, {passive:true});
+    document.addEventListener('touchend',event=>{if(!touchStart)return;const dx=event.changedTouches[0].clientX-touchStart.x,dy=event.changedTouches[0].clientY-touchStart.y;
+      if(currentLayer==='lock'&&dy < -45)unlock();
+      else if(currentLayer==='home'&&touchStart.y<44&&dy>65)openShade();
+      else if(currentLayer==='home'&&dy < -75)openDrawer();
+      else if(currentLayer==='drawer'&&dy>90)showLayer('home');touchStart=null;
+    },{passive:true});
+  </script>
+</body>
+</html>

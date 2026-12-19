@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "adL1w3zp280=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\ADMIN\\Downloads\\biên dịch\\WebView2LiveDuo\\WebView2LiveDuo.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.web.webview2\\1.0.4370.26\\microsoft.web.webview2.1.0.4370.26.nupkg.sha512"
+  ],
+  "logs": []
+}
